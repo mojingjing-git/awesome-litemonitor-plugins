@@ -12,6 +12,11 @@ LiteMonitor++ 软件内的「设置 → 插件市场」从这里拉取索引，�
 
 见 **[PLUGINS.md](./PLUGINS.md)** —— 由 CI 自动生成，请勿手工编辑。
 
+## 主题清单
+
+见 **[THEMES.md](./THEMES.md)** —— 由 `scripts/gen_theme_index.py` 自动生成，请勿手工编辑。
+主题与插件共用同一个 `index.json`：顶层 `schema` 保持 1，主题放在新增的 `themes` 附加段，老客户端会忽略该段。
+
 ## 目录结构
 
 ```
@@ -20,7 +25,22 @@ plugins/
     plugin.json     插件本体（机器可读，声明去哪取数、怎么提取、怎么显示）
     README.md       插件介绍（人可读，渲染在目录页上）
     verified        审核标记（可选空文件，存在即表示已实机验证）
+themes/
+  <主题 id>/
+    theme.json      主题本体（严格 UTF-8，≤256 KiB，禁止远程引用）
+    README.md       主题介绍（人可读）
+    verified        审核标记（可选空文件，存在即表示已实机验证）
 ```
+
+### 贡献一个主题
+
+本仓库仅接收纯 GPU 主题（`rendering.backend = "gpu"`），支持 6 大着色器家族：`liquid_glass`、`cyber_hud`、`vapor_synth`、`nixie_brass`、`crt_terminal`、`frosted_minimal`。
+
+1. Fork 本仓库。
+2. 可使用客户端 `LiteMonitor.Cli theme-init --family=<id> --out=themes/<主题 id>/theme.json` 生成干净脚手架，并补齐 `themes/<主题 id>/README.md`。
+3. 在 `theme.json` 的 `market` 段填写 `name`、`name_en`、`description`、`description_en`、`author`、`version`；确认 `rendering.version = 1`、`rendering.backend = "gpu"`、`rendering.family` 与 `rendering.material` 兼容一致，且不含遗留 `backdrop` / `fallback` 字段或远程引用。
+4. 本地运行 `python3 scripts/gen_theme_index.py --check`（并建议用 `LiteMonitor.Cli theme-validate` 与 `theme-render` 实机出图核验）。
+5. 提 PR —— CI 会自动校验；通过后由维护者实机验证并打 `verified` 标记。
 
 ## 贡献一个插件
 

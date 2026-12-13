@@ -1,0 +1,91 @@
+{
+  "version": 5,
+  "name": "Nordic Slate Minimal",
+  "author": "LiteMonitor",
+  "rendering": {
+    "version": 1,
+    "backend": "gpu",
+    "family": "frosted_minimal",
+    "material": "liquid_glass",
+    "parameters": {
+      "backdropMode": "none",
+      "headerPlacement": "inside",
+      "cornerRadius": 16,
+      "cardRadius": 11,
+      "squircleExponent": 4.2,
+      "outlineWidth": 1.0,
+      "surfaceMargin": 16,
+      "panelOpacity": 0.99,
+      "surfaceOpacity": 0.99,
+      "blurRadius": 0,
+      "bloomIntensity": 0,
+      "highlight": 0.68,
+      "counterHighlight": 0.25,
+      "pointerLight": 0.20,
+      "shadow": 0.34,
+      "shadowRadius": 16,
+      "glow": 0,
+      "barShape": "round",
+      "barHighlight": 0.08,
+      "barGlow": 0,
+      "barHeightScale": 0.80,
+      "sparklineEnabled": true,
+      "sparklineStyle": "area",
+      "sparklineHeight": 14,
+      "sparklineGlow": 0
+    },
+    "motion": {
+      "motionEnabled": false,
+      "targetFps": 30,
+      "stateTransitionMs": 140,
+      "scannerPeriodMs": 0
+    }
+  },
+  "layout": {
+    "width": 268,
+    "rowHeight": 38,
+    "padding": 12,
+    "cornerRadius": 16,
+    "groupRadius": 11,
+    "groupPadding": 8,
+    "groupSpacing": 10,
+    "groupBottom": 0,
+    "groupTitleOffset": 6,
+    "itemGap": 6,
+    "barStyle": 0
+  },
+  "font": {
+    "family": "Segoe UI Variable",
+    "valueFamily": "Cascadia Mono",
+    "title": 11.5,
+    "group": 9.5,
+    "item": 9.5,
+    "value": 11.2,
+    "bold": true
+  },
+  "color": {
+    "background": "#181B22",
+    "groupBackground": "#212630",
+    "border": "#333B4C",
+    "shadow": "rgba(0,0,0,0.42)",
+    "textTitle": "#F0F4FA",
+    "textGroup": "#E2E8F2",
+    "textPrimary": "#EDF2F8",
+    "textSecondary": "#97A3B8",
+    "valueSafe": "#52E0A8",
+    "valueWarn": "#F4B740",
+    "valueCrit": "#F46474",
+    "barBackground": "#2A313E",
+    "barLow": "#48D8A0",
+    "barMid": "#F0B038",
+    "barHigh": "#F05E6E"
+  },
+  "market": {
+    "name": "北欧暗石极简",
+    "name_en": "Nordic Slate Minimal",
+    "description": "极限低功耗双 Pass 暗石扁平主题，零模糊零泛光、静止自动休眠，配简洁趋势图与柔和外阴影。",
+    "description_en": "Ultra-low-GPU two-pass matte slate minimal theme with zero blur/bloom, idle hibernation, and crisp area sparklines.",
+    "author": "LiteMonitor",
+    "version": "2.0.0"
+  }
+}

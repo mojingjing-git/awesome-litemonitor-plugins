@@ -67,7 +67,7 @@ def scan_plugins() -> list[dict]:
     if not PLUGINS_DIR.is_dir():
         return found
 
-    for d in sorted(p for p in PLUGINS_DIR.iterdir() if p.is_dir()):
+    for d in sorted((p for p in PLUGINS_DIR.iterdir() if p.is_dir()), key=lambda p: p.name):
         entry = {
             "dir": d,
             "name": d.name,
@@ -311,7 +311,16 @@ def main() -> int:
         index = None
         if not errors and not args.check:
             index = build_index(plugins)
-            (ROOT / "index.json").write_text(
+            index_path = ROOT / "index.json"
+            if index_path.is_file():
+                try:
+                    prev = json.loads(index_path.read_text(encoding="utf-8"))
+                    if isinstance(prev, dict) and isinstance(prev.get("themes"), list):
+                        index["themes"] = prev["themes"]
+                        index["themes_total"] = len(prev["themes"])
+                except Exception:  # noqa: BLE001
+                    pass
+            index_path.write_text(
                 json.dumps(index, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
                 newline="\n",
