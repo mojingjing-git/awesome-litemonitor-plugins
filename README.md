@@ -73,6 +73,18 @@ themes/
 
 强烈建议同时填写 `meta.name_en` / `meta.description_en`，以及每个 `outputs[]` 的 `label_en` / `short_label_en` —— **英文界面下显示的就是这些字段**，缺失会回退中文。
 
+### `outputs[]` 声明式图形可视化（可选，LiteMonitor++ 2.0+）
+
+除纯文本输出外，每个输出项还支持可选的声明式可视化字段（省略时保持纯文本模式，向后兼容）：
+
+| 字段 | 说明 |
+|---|---|
+| `viz` | 呈现形态：`auto` / `text` / `bar`（进度条）/ `ring`（300° 圆环）/ `sparkline`（迷你波形）/ `badge`（状态徽章） |
+| `value` / `ratio` | 用于归一化与曲线采样的原始数值模板，或显式 `0..1` / `0..100` 比例模板 |
+| `min` / `max` | 与 `value` 配合计算 `(value - min) / (max - min)` 归一化比例 |
+| `sparkline` | 设为 `true` 时记录短时历史数值，支持主面板曲线、单击 90 秒波形及 Win11 任务栏迷你曲线 |
+| `thresholds` | `{ "warn": ..., "crit": ..., "invert": false }`，未显式绑定 `color` 时按数值自动三色变色 |
+
 ### `README.md` 必填小节
 
 | 小节 | 是否必填 |
